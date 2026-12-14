@@ -270,6 +270,17 @@ class FW_Extension_Forms extends FW_Extension {
 			return;
 		}
 		$this->register_frontend_static();
+		// The form scripts build parts of the form at runtime (the sent / failed message box, the
+		// sending state, Page Break steps, saved drafts, seat counts, ranking moves). The Asset
+		// Optimizer's unused-CSS purge scans the page as served, never sees those classes and drops
+		// their rules: the success message lost its padding, border and corners while its colours
+		// survived (the state-word safelist keeps "success"). Registered here, so only pages that
+		// render a form keep them.
+		add_filter( 'fw:ext:asset-optimizer:protected_classes', function ( $classes ) {
+			return array_merge( (array) $classes, array(
+				'fw-form-result', 'fw-form--sending', 'fw-form-steps', 'fw-form-drafts', 'fw-form-seats', 'field-ranking',
+			) );
+		} );
 		wp_enqueue_style( 'fw-ext-forms-default-styles' );
 		wp_enqueue_script( 'fw-ext-forms-conditions' );
 		wp_enqueue_script( 'fw-ext-forms-submit' );

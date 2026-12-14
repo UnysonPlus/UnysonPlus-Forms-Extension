@@ -94,7 +94,7 @@
 		          '<%= FwBuilderComponents.ItemView.iconToHtml(icon) %>' +
 		        '<% } %>' +
 	        '<% } %>' +
-					'<%- title %>' +
+					'<%= title %>' +
 					'<div class="controls">' +
 						'<% if (!isMailer) { %>' +
 						'<i class="dashicons dashicons-info contact-form-item-mailer" data-hover-tip="<%- configureMailer %>"></i>' +
@@ -108,7 +108,34 @@
 				'</div>'
 			),
 			render: function () {
-				this.defaultRender(this.templateData);
+				/**
+				 * The field schematic. Pages saved with this legacy item type showed only the
+				 * words "Contact form"; the shortcode's title_template (the preview the generic
+				 * simple item draws) is reused so both kinds look the same in the builder.
+				 */
+				var title = _.escape(this.templateData.title),
+					simple = window.page_builder_item_type_simple_data,
+					titleTemplate = simple && simple.contact_form && simple.contact_form.title_template;
+
+				if (titleTemplate && this.model.get('atts')) {
+					try {
+						title = fw.template(
+							jQuery.trim(titleTemplate),
+							{
+								evaluate: /\{\{([\s\S]+?)\}\}/g,
+								interpolate: /\{\{=([\s\S]+?)\}\}/g,
+								escape: /\{\{-([\s\S]+?)\}\}/g
+							}
+						)({
+							o: this.model.get('atts'),
+							title: this.templateData.title
+						});
+					} catch (e) {
+						console.error('contact_form title_template', e.message);
+					}
+				}
+
+				this.defaultRender(jQuery.extend({}, this.templateData, {title: title}));
 
 				/**
 				 * Other scripts can append/prepend other control $elements
