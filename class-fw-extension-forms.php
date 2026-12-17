@@ -52,6 +52,8 @@ class FW_Extension_Forms extends FW_Extension {
 
 		// The form library: saved forms (post type fw_form) placed by any Contact Form element.
 		require_once dirname( __FILE__ ) . '/includes/library/class-fw-forms-library.php';
+		// The same id on every view for a form saved without one.
+		require_once dirname( __FILE__ ) . '/includes/ids/class-fw-forms-steady-ids.php';
 		FW_Forms_Library::init();
 		if ( is_admin() ) {
 			require_once dirname( __FILE__ ) . '/includes/library/class-fw-forms-library-admin.php';

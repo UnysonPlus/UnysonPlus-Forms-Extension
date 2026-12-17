@@ -64,7 +64,9 @@ class FW_Shortcode_Contact_Form extends FW_Shortcode
 		 * There is no other possibility to save form data by id because contact form is a shortcode
 		 * it has no save action and we can't access it by id (we don't know in which post it is)
 		 */
-		$extension->_set_form_db_data($form_data['id'], $atts);
+		if ( ! class_exists( 'FW_Forms_Steady_Ids' ) || FW_Forms_Steady_Ids::store_on_render() ) {
+			$extension->_set_form_db_data($form_data['id'], $atts);
+		}
 
 		// Closed (a date, an entry limit): the message instead of the form. The settings above are saved
 		// first, so a submission from a page opened before the form closed is checked against them.
