@@ -352,7 +352,7 @@ $manifest['description'] = __(
 	'fw'
 );
 
-$manifest['version']     = '2.1.1';
+$manifest['version']     = '2.1.2';
 $manifest['display']     = true;
 $manifest['standalone']  = true;
 
