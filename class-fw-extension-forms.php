@@ -89,6 +89,9 @@ class FW_Extension_Forms extends FW_Extension {
 		FW_Forms_Coupons::init();
 		require_once dirname( __FILE__ ) . '/includes/payments/class-fw-forms-subscriptions.php';
 		FW_Forms_Subscriptions::init();
+		// A Starter Site whose forms take money brings the form currency with it.
+		require_once dirname( __FILE__ ) . '/includes/class-fw-forms-starter-site.php';
+		FW_Forms_Starter_Site::init();
 
 		// Entry / date / seat limits on a form.
 		require_once dirname( __FILE__ ) . '/includes/limits/class-fw-forms-limits.php';
